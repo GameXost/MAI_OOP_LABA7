@@ -1,0 +1,25 @@
+cmake_minimum_required(VERSION 3.10)
+project(laba7)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+find_package(Threads REQUIRED)
+
+add_library(laba7_lib INTERFACE)
+
+target_include_directories(laba7_lib INTERFACE
+		${CMAKE_CURRENT_SOURCE_DIR}
+)
+
+target_link_libraries(laba7_lib INTERFACE Threads::Threads)
+
+add_executable(laba7_exe main.cpp)
+
+target_link_libraries(laba7_exe PRIVATE laba7_lib)
+
+
+enable_testing()
+add_executable(laba7_tests tests/tests7.cpp)
+target_link_libraries(laba7_tests PRIVATE laba7_lib gtest_main)
+add_test(NAME laba7_tests COMMAND laba7_tests)
